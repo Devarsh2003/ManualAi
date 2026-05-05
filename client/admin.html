@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ManualAI — Admin Panel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/components.css" />
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+</head>
+<body>
+  <div class="app-layout">
+
+    <aside class="sidebar" role="navigation" aria-label="Admin navigation">
+      <div class="sidebar-header">📖 Manual<span>AI</span></div>
+      <nav class="sidebar-nav">
+        <button class="nav-item active" data-page="overview" aria-current="page">
+          <span class="nav-icon"><i data-lucide="bar-chart-2"></i></span> Overview
+        </button>
+        <button class="nav-item" data-page="users">
+          <span class="nav-icon"><i data-lucide="users"></i></span> Users
+        </button>
+        <button class="nav-item" data-page="owners">
+          <span class="nav-icon"><i data-lucide="briefcase"></i></span> Owners
+        </button>
+        <button class="nav-item" data-page="products">
+          <span class="nav-icon"><i data-lucide="package"></i></span> Products
+        </button>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="sidebar-user">
+          <div class="avatar" id="sidebarAvatar">A</div>
+          <div class="sidebar-user-info">
+            <strong id="sidebarName">Admin</strong>
+            <span class="badge badge-danger">Admin</span>
+          </div>
+        </div>
+        <div class="flex gap-1">
+          <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode"></button>
+          <button class="btn btn-ghost btn-sm" id="logoutBtn">Sign out</button>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content" role="main">
+
+      <!-- Overview Page -->
+      <section id="page-overview" class="page-section">
+        <header class="page-header">
+          <h2>Platform Overview</h2>
+          <button class="btn btn-outline btn-sm" id="refreshStatsBtn">↻ Refresh</button>
+        </header>
+        <div class="page-body">
+          <div class="stats-row" id="adminStats">
+            <div class="stat-card"><div class="stat-value" id="statTotalUsers">—</div><div class="stat-label">Total Users</div></div>
+            <div class="stat-card"><div class="stat-value" id="statOwners">—</div><div class="stat-label">Owners</div></div>
+            <div class="stat-card"><div class="stat-value" id="statCustomers">—</div><div class="stat-label">Customers</div></div>
+            <div class="stat-card"><div class="stat-value" id="statTotalProducts">—</div><div class="stat-label">Products</div></div>
+            <div class="stat-card"><div class="stat-value" id="statTotalManuals">—</div><div class="stat-label">Manuals</div></div>
+            <div class="stat-card"><div class="stat-value" id="statTotalConvos">—</div><div class="stat-label">Conversations</div></div>
+          </div>
+          <h3 class="mt-2 mb-2">Top Products by Questions</h3>
+          <div class="table-wrap">
+            <table class="data-table" id="topProductsTable">
+              <thead><tr><th>Product</th><th>Owner</th><th>Category</th><th>Questions</th></tr></thead>
+              <tbody id="topProductsBody"><tr><td colspan="4" class="text-center text-muted">Loading…</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- All Users Page -->
+      <section id="page-users" class="page-section" style="display:none;">
+        <header class="page-header">
+          <h2>All Users</h2>
+          <div class="flex gap-1">
+            <input type="search" id="userSearch" placeholder="Search by name or email…" style="width:220px;" aria-label="Search users" />
+            <select id="roleFilter" aria-label="Filter by role" style="width:140px;">
+              <option value="">All roles</option>
+              <option value="customer">Customers</option>
+              <option value="owner">Owners</option>
+            </select>
+          </div>
+        </header>
+        <div class="page-body">
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Auth</th><th>Status</th><th>Joined</th><th>Actions</th></tr></thead>
+              <tbody id="usersTableBody"><tr><td colspan="7" class="text-center text-muted">Loading…</td></tr></tbody>
+            </table>
+          </div>
+          <div id="usersPagination" class="flex gap-1 items-center mt-2"></div>
+        </div>
+      </section>
+
+      <!-- Owners Page -->
+      <section id="page-owners" class="page-section" style="display:none;">
+        <header class="page-header">
+          <h2>Owners</h2>
+        </header>
+        <div class="page-body">
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>Name</th><th>Email</th><th>Auth</th><th>Status</th><th>Products</th><th>Actions</th></tr></thead>
+              <tbody id="ownersTableBody"><tr><td colspan="6" class="text-center text-muted">Loading…</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Products Page -->
+      <section id="page-products" class="page-section" style="display:none;">
+        <header class="page-header">
+          <h2>All Products</h2>
+          <div class="flex gap-1">
+            <input type="search" id="adminProductOwnerSearch" placeholder="Search by owner…" style="width:200px;" aria-label="Search by owner" />
+            <select id="adminProductSort" aria-label="Sort products" style="width:180px;">
+              <option value="questions">Sort: Most Questions</option>
+              <option value="name">Sort: Name A–Z</option>
+            </select>
+          </div>
+        </header>
+        <div class="page-body">
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>Product</th><th>Owner</th><th>Category</th><th>Questions</th><th>Manual</th></tr></thead>
+              <tbody id="productsTableBody"><tr><td colspan="5" class="text-center text-muted">Loading…</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast-container" role="status" aria-live="polite"></div>
+
+  <!-- Ban Reason Modal -->
+  <div id="banReasonModal" style="display:none;position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.45);align-items:center;justify-content:center;" role="dialog" aria-modal="true" aria-labelledby="banModalTitle">
+    <div class="card" style="max-width:360px;width:90%;padding:1.5rem;">
+      <h3 class="mb-1" id="banModalTitle">Ban User</h3>
+      <p class="text-sm text-muted mb-2">Provide an optional reason. The user will receive an email notification.</p>
+      <textarea class="form-input" id="banReasonInput" rows="3" placeholder="Reason (optional)…" style="width:100%;resize:vertical;"></textarea>
+      <div class="flex gap-1 mt-2">
+        <button class="btn btn-danger" id="confirmBanBtn">Confirm Ban</button>
+        <button class="btn btn-ghost" id="cancelBanBtn">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+  <script type="module" src="/js/app.js"></script>
+  <script type="module" src="/js/pages/admin.js"></script>
+</body>
+</html>

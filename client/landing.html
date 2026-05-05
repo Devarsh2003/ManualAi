@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ManualAI — AI-Powered Product Manuals</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/components.css" />
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar" role="navigation" aria-label="Main navigation">
+    <div class="navbar-inner">
+      <a href="/landing.html" class="navbar-brand">
+        📖 Manual<span>AI</span>
+      </a>
+      <div class="navbar-actions">
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode" title="Toggle dark mode"></button>
+        <a href="/auth.html" class="btn btn-outline btn-sm">Login</a>
+        <a href="/auth.html?tab=register" class="btn btn-primary btn-sm">Get Started</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero" aria-labelledby="hero-heading">
+    <div class="container">
+      <h1 id="hero-heading">Your product manuals,<br /><em>answered instantly</em></h1>
+      <p>Upload any product manual and let AI answer your customers' questions — by text, voice, or photo.</p>
+      <div class="hero-actions">
+        <a href="/auth.html?tab=register&role=owner" class="btn btn-primary btn-lg">Upload a Manual</a>
+        <a href="/auth.html?tab=register" class="btn btn-outline btn-lg">Ask About a Product</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="features" aria-labelledby="features-heading">
+    <div class="container">
+      <h2 id="features-heading" class="text-center">Everything you need</h2>
+      <p class="text-center mt-1">A complete platform for owners and customers alike.</p>
+      <div class="features-grid">
+        <article class="feature-card">
+          <div class="feature-icon">📄</div>
+          <h3>PDF & Markdown Upload</h3>
+          <p>Owners upload manuals in PDF or Markdown format. AI indexes them instantly for token-efficient Q&A.</p>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon">🤖</div>
+          <h3>AI-Powered Answers</h3>
+          <p>Claude 3.5 Sonnet reads your manual and gives precise, grounded answers — never making things up.</p>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon">🎙️</div>
+          <h3>Voice Questions</h3>
+          <p>Speak your question. The Web Speech API transcribes it and sends it to the AI instantly.</p>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon">📸</div>
+          <h3>Photo of Warning Lights</h3>
+          <p>Snap a photo of a warning light or error code. AI identifies it from the manual context.</p>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon">🌙</div>
+          <h3>Dark Mode</h3>
+          <p>Clean, modern UI with a light/dark toggle — comfortable for any lighting environment.</p>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon">🔒</div>
+          <h3>Secure & Private</h3>
+          <p>AI runs server-side only. Your API key and manual data never touch the browser.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section class="how-it-works" aria-labelledby="how-heading">
+    <div class="container">
+      <h2 id="how-heading" class="text-center">How it works</h2>
+      <p class="text-center mt-1">Two user types. One seamless platform.</p>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <h3>Owner uploads</h3>
+          <p>Create a product, upload its PDF or Markdown manual. Done in under a minute.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <h3>Customer signs up</h3>
+          <p>Register free. Search any product by name, category, or description.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <h3>Ask anything</h3>
+          <p>Type, speak, or upload a photo. Get an accurate answer from the manual in seconds.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">4</div>
+          <h3>History saved</h3>
+          <p>All conversations are saved. Pick up where you left off, any time.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section" aria-labelledby="cta-heading">
+    <div class="container">
+      <h2 id="cta-heading">Ready to get started?</h2>
+      <p>Join ManualAI today — it's free for customers.</p>
+      <div class="hero-actions">
+        <a href="/auth.html?tab=register&role=owner" class="btn btn-outline btn-lg">I'm an Owner</a>
+        <a href="/auth.html?tab=register" class="btn btn-primary btn-lg" style="background:#fff;color:var(--primary)">I'm a Customer</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="landing-footer">
+    <p>© 2026 ManualAI — Built with ❤️</p>
+  </footer>
+
+  <div id="toast-container" role="status" aria-live="polite"></div>
+
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>

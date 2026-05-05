@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ManualAI — Signed Out</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/components.css" />
+</head>
+<body class="logout-page">
+
+  <button class="theme-toggle" id="themeToggle" style="position:fixed;top:1rem;right:1rem;" aria-label="Toggle dark mode"></button>
+
+  <div class="logout-card card">
+    <div class="logout-icon">👋</div>
+    <h2>You've been signed out</h2>
+    <p>Thanks for using ManualAI. Your session has been securely ended.</p>
+    <a href="/auth.html" class="btn btn-primary btn-full">Sign back in</a>
+    <a href="/landing.html" class="btn btn-outline btn-full mt-1">Go to homepage</a>
+    <p class="countdown-text" id="countdownText">Redirecting to homepage in <strong id="countdownNum">10</strong>s…</p>
+  </div>
+
+  <div id="toast-container" role="status" aria-live="polite"></div>
+
+  <script type="module">
+    import { UIManager } from '/js/classes/UIManager.js';
+    const ui = new UIManager();
+    ui.initTheme();
+
+    // Clear auth data
+    localStorage.removeItem('token');
+    localStorage.removeItem('user');
+
+    // Countdown redirect
+    let count = 10;
+    const numEl = document.getElementById('countdownNum');
+    const interval = setInterval(() => {
+      count--;
+      numEl.textContent = count;
+      if (count <= 0) {
+        clearInterval(interval);
+        window.location.href = '/landing.html';
+      }
+    }, 1000);
+
+    document.getElementById('themeToggle').addEventListener('click', () => ui.toggleDarkMode());
+  </script>
+</body>
+</html>

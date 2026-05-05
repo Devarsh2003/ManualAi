@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ManualAI — Customer Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/components.css" />
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+</head>
+<body>
+  <div class="app-layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar" role="navigation" aria-label="Sidebar navigation">
+      <div class="sidebar-header">📖 Manual<span>AI</span></div>
+      <nav class="sidebar-nav">
+        <button class="nav-item active" data-page="chat" aria-current="page">
+          <span class="nav-icon"><i data-lucide="message-circle"></i></span> Chat
+        </button>
+        <button class="nav-item" data-page="profile">
+          <span class="nav-icon"><i data-lucide="user"></i></span> Profile
+        </button>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="sidebar-user">
+          <div class="avatar" id="sidebarAvatar">?</div>
+          <div class="sidebar-user-info">
+            <strong id="sidebarName">Loading…</strong>
+            <span class="badge badge-muted">Customer</span>
+          </div>
+        </div>
+        <div class="flex gap-1">
+          <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode"></button>
+          <button class="btn btn-ghost btn-sm" id="logoutBtn">Sign out</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content" role="main">
+      <!-- Chat Page -->
+      <section id="page-chat" class="page-section">
+        <header class="page-header">
+          <h2 id="chatProductTitle">Select a product to start chatting</h2>
+          <div id="chatManualInfo" class="text-sm text-muted"></div>
+        </header>
+        <div class="page-body" style="padding:1.25rem;">
+          <div class="chat-layout">
+            <!-- Product Panel -->
+            <aside class="product-panel">
+              <div class="product-search">
+                <span class="product-search-icon">🔍</span>
+                <input type="search" id="productSearch" placeholder="Search products…" aria-label="Search products" />
+              </div>
+              <div class="category-filters" role="group" aria-label="Category filters">
+                <button class="category-chip active" data-category="All">All</button>
+                <button class="category-chip" data-category="Home Appliance">🏠 Home</button>
+                <button class="category-chip" data-category="Vehicle">🚗 Vehicle</button>
+                <button class="category-chip" data-category="Electronics">📱 Electronics</button>
+                <button class="category-chip" data-category="Industrial">🏭 Industrial</button>
+                <button class="category-chip" data-category="Other">📦 Other</button>
+              </div>
+              <div class="product-list" id="productList" role="list" aria-label="Product list">
+                <div class="text-center text-muted text-sm mt-2">Loading products…</div>
+              </div>
+            </aside>
+
+            <!-- Chat Panel -->
+            <section class="chat-panel" aria-label="Chat">
+              <header class="chat-header">
+                <span id="chatHeaderIcon" style="font-size:1.4rem;">💬</span>
+                <div>
+                  <h3 id="chatHeaderTitle">ManualAI Assistant</h3>
+                  <p class="text-sm text-muted" id="chatHeaderSub">Select a product to begin</p>
+                </div>
+              </header>
+
+              <div class="chat-messages" id="chatMessages" role="log" aria-label="Conversation" aria-live="polite">
+                <div class="chat-empty" id="chatEmpty">
+                  <div class="chat-empty-icon">📖</div>
+                  <h3>Select a product</h3>
+                  <p>Choose a product from the list to ask questions about its manual.</p>
+                </div>
+              </div>
+
+              <!-- Input Area -->
+              <div class="chat-input-area">
+                <div class="image-preview-area" id="imagePreviewArea">
+                  <img id="imagePreviewThumb" src="" alt="Preview" />
+                  <div class="flex-col gap-1" style="flex:1;">
+                    <span class="text-sm" id="imagePreviewName">image.jpg</span>
+                    <button class="btn btn-ghost btn-sm" id="removeImageBtn">Remove</button>
+                  </div>
+                </div>
+                <div class="chat-input-row">
+                  <textarea id="chatInput" placeholder="Ask a question about this product…" rows="1" aria-label="Your question" disabled></textarea>
+                  <div class="chat-actions">
+                    <button class="icon-btn" id="voiceBtn" title="Voice input" aria-label="Voice input" disabled><i data-lucide="mic"></i></button>
+                    <button class="icon-btn" id="imageBtn" title="Upload image" aria-label="Upload image" disabled><i data-lucide="image"></i></button>
+                    <input type="file" id="imageInput" accept="image/*" style="display:none;" aria-hidden="true" />
+                    <button class="btn btn-primary" id="sendBtn" aria-label="Send message" disabled><i data-lucide="send" style="width:15px;height:15px;vertical-align:middle;"></i></button>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+      </section>
+
+      <!-- Profile Page -->
+      <section id="page-profile" class="page-section" style="display:none;">
+        <header class="page-header">
+          <h2>My Profile</h2>
+        </header>
+        <div class="page-body">
+          <div class="profile-page" id="profileContent">
+            <div class="text-center"><div class="spinner"></div></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast-container" role="status" aria-live="polite"></div>
+
+  <!-- Voice Recording Overlay -->
+  <div class="voice-overlay" id="voiceOverlay" role="dialog" aria-label="Voice recording" aria-modal="true">
+    <div class="voice-overlay-card">
+      <div class="voice-waveform" id="voiceWaveform">
+        <span></span><span></span><span></span><span></span><span></span>
+      </div>
+      <p class="voice-overlay-status">Listening… speak your question</p>
+      <div class="voice-overlay-timer" id="voiceTimer">0:00</div>
+      <button class="btn btn-danger voice-stop-btn" id="voiceStopBtn">Stop Recording</button>
+      <p class="voice-overlay-hint">or press Esc to cancel</p>
+    </div>
+  </div>
+
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+  <script type="module" src="/js/app.js"></script>
+  <script type="module" src="/js/pages/customer.js"></script>
+</body>
+</html>
